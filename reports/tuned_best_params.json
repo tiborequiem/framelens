@@ -1,0 +1,72 @@
+{
+  "stage": "Nov 27-28: preliminary 4-model comparison & CV hyperparameter tuning",
+  "cv": "StratifiedGroupKFold (n_splits=5, shuffle=True, random_state=42, leakage_safe_groups)",
+  "primary_metric": "macro_f1",
+  "held_out_test_evaluated": false,
+  "models": {
+    "Multinomial Naive Bayes": {
+      "best_cv_macro_f1": 0.715671,
+      "best_params": {
+        "classifier__alpha": 1.0,
+        "tfidf__max_df": 0.9,
+        "tfidf__max_features": null,
+        "tfidf__min_df": 2,
+        "tfidf__ngram_range": [
+          1,
+          1
+        ],
+        "tfidf__sublinear_tf": true
+      },
+      "candidates_tested": 128
+    },
+    "Logistic Regression": {
+      "best_cv_macro_f1": 0.716614,
+      "best_params": {
+        "classifier__C": 2.5,
+        "classifier__class_weight": null,
+        "tfidf__max_df": 0.9,
+        "tfidf__max_features": 15000,
+        "tfidf__min_df": 1,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ],
+        "tfidf__sublinear_tf": false
+      },
+      "candidates_tested": 256
+    },
+    "Linear SVM": {
+      "best_cv_macro_f1": 0.714791,
+      "best_params": {
+        "classifier__C": 0.1,
+        "classifier__class_weight": null,
+        "tfidf__max_df": 0.9,
+        "tfidf__max_features": 15000,
+        "tfidf__min_df": 1,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ],
+        "tfidf__sublinear_tf": true
+      },
+      "candidates_tested": 256
+    },
+    "Random Forest": {
+      "best_cv_macro_f1": 0.697368,
+      "best_params": {
+        "classifier__max_depth": 40,
+        "classifier__min_samples_split": 2,
+        "classifier__n_estimators": 150,
+        "tfidf__max_df": 0.9,
+        "tfidf__max_features": 5000,
+        "tfidf__min_df": 2,
+        "tfidf__ngram_range": [
+          1,
+          1
+        ],
+        "tfidf__sublinear_tf": true
+      },
+      "candidates_tested": 32
+    }
+  }
+}
