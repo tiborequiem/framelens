@@ -1,0 +1,8 @@
+case,raw_text,model_text
+neutral,The council voted on the proposal on Tuesday.,the council voted on the proposal on tuesday.
+loaded,The utterly reckless proposal is a disgrace!,the utterly reckless proposal is a disgrace!
+hedged,The proposal may possibly affect the budget.,the proposal may possibly affect the budget.
+negation,The report does not confirm the claim.,the report does not confirm the claim.
+formatting,  The <b>COUNCIL</b>   met on Tuesday.  ,the council met on tuesday.
+quotation,"The minister said, “The plan is ready.”","the minister said, “the plan is ready.”"
+mixed,"The bill passed by 20 votes, but critics called it disastrous.","the bill passed by 20 votes, but critics called it disastrous."

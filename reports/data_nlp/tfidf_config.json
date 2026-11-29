@@ -1,0 +1,21 @@
+{
+  "configuration": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 1,
+    "max_df": 1.0,
+    "max_features": null,
+    "sublinear_tf": false,
+    "stop_words": null,
+    "lowercase": true
+  },
+  "status": "frozen starting config for Member 2 tuning",
+  "input": "model_text",
+  "preprocessing": "src.train.preprocess_text",
+  "fit_scope": "training folds only",
+  "seed": 42,
+  "recommended_cv_groups": "src.data_nlp.leakage_safe_groups(train)",
+  "extra_features": "experimental; retain TF-IDF-only starting baseline unless later tuning supports change"
+}

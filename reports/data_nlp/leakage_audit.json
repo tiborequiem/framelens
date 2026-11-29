@@ -1,0 +1,75 @@
+{
+  "shared_article_ids": 0,
+  "shared_normalized_sentences": 0,
+  "datasets": {
+    "train": {
+      "rows": 2938,
+      "article_ids": 1694,
+      "unknown_article_ids": 23,
+      "duplicate_normalized_rows": 3,
+      "conflicting_text_labels": 1,
+      "preprocessing_mismatches": 0,
+      "label_mapping_mismatches": 0,
+      "missing_required_cells": 0,
+      "empty_model_text": 0,
+      "sha256": "effc418d05c7f80bc5dd34b9778ee9685c48653421460d49cb6d223056a47ddf"
+    },
+    "test": {
+      "rows": 735,
+      "article_ids": 433,
+      "unknown_article_ids": 9,
+      "duplicate_normalized_rows": 0,
+      "conflicting_text_labels": 0,
+      "preprocessing_mismatches": 0,
+      "label_mapping_mismatches": 0,
+      "missing_required_cells": 0,
+      "empty_model_text": 0,
+      "sha256": "f8493b3363192051a42c7d1cc12f8fd2298e777b01937d2168639edcd0605079"
+    },
+    "babe_clean": {
+      "rows": 3673,
+      "article_ids": 2127,
+      "unknown_article_ids": 32,
+      "duplicate_normalized_rows": 3,
+      "conflicting_text_labels": 1,
+      "preprocessing_mismatches": 0,
+      "label_mapping_mismatches": 0,
+      "missing_required_cells": 0,
+      "empty_model_text": 0,
+      "sha256": "7eb7e03fc362245299cb2000e7f336ed150917e99e360d312a3913f41485d621"
+    }
+  },
+  "cv_folds": [
+    {
+      "fold": 1,
+      "shared_article_ids": 0,
+      "shared_normalized_sentences": 0
+    },
+    {
+      "fold": 2,
+      "shared_article_ids": 0,
+      "shared_normalized_sentences": 0
+    },
+    {
+      "fold": 3,
+      "shared_article_ids": 0,
+      "shared_normalized_sentences": 1
+    },
+    {
+      "fold": 4,
+      "shared_article_ids": 0,
+      "shared_normalized_sentences": 1
+    },
+    {
+      "fold": 5,
+      "shared_article_ids": 0,
+      "shared_normalized_sentences": 0
+    }
+  ],
+  "split_reconstructs_clean": true,
+  "limitations": [
+    "Unknown article IDs are synthetic; actual source separation cannot be verified.",
+    "Exact overlap checks do not detect paraphrases or URL aliases.",
+    "Existing duplicate rows retained to preserve the locked split."
+  ]
+}
