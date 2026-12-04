@@ -195,45 +195,65 @@ def _clear_article_input() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Neobrutalist CSS — Raw, Stark, Functional
+# Neobrutalist CSS — Raw, Stark, Functional — NOW WITH MORE COLOR
 # High contrast, visible borders, monospace, zero polish
 # ---------------------------------------------------------------------------
 _APP_CSS = """
 <style>
 :root {
-  --fl-bg: #ffffff;
+  --fl-bg: #fafafa;
   --fl-surface: #ffffff;
   --fl-border: #000000;
   --fl-muted: #6b6b6b;
   --fl-ink: #000000;
-  /* Biased = Raw Red, Non-biased = Raw Blue — distinct but brutal */
-  --fl-biased: #cc0000;
-  --fl-biased-bg: #fff0f0;
-  --fl-biased-border: #cc0000;
-  --fl-biased-fill: #cc0000;
-  --fl-nonbiased: #0066cc;
-  --fl-nonbiased-bg: #f0f5ff;
-  --fl-nonbiased-border: #0066cc;
-  --fl-nonbiased-fill: #0066cc;
-  /* Pipeline colors for benchmarks — distinct, high contrast */
-  --fl-pipe-0: #cc0000;   /* Red */
-  --fl-pipe-1: #0066cc;   /* Blue */
-  --fl-pipe-2: #009933;   /* Green */
-  --fl-pipe-3: #cc6600;   /* Orange */
-  --fl-pipe-4: #9900cc;   /* Purple */
-  --fl-pipe-5: #0099cc;   /* Cyan */
-  --fl-pipe-6: #cc3366;   /* Magenta */
-  --fl-pipe-7: #669900;   /* Lime */
-  --fl-warn-bg: #fffff0;
+  /* Biased = Hot Pink/Red, Non-biased = Electric Blue/Cyan — vibrant but brutal */
+  --fl-biased: #e6004c;
+  --fl-biased-bg: #fff0f5;
+  --fl-biased-border: #e6004c;
+  --fl-biased-fill: #e6004c;
+  --fl-nonbiased: #00aaff;
+  --fl-nonbiased-bg: #eef9ff;
+  --fl-nonbiased-border: #00aaff;
+  --fl-nonbiased-fill: #00aaff;
+  /* Extended vibrant palette for accents */
+  --fl-accent-0: #e6004c;   /* Hot pink-red */
+  --fl-accent-1: #00aaff;   /* Electric cyan */
+  --fl-accent-2: #00e676;   /* Neon green */
+  --fl-accent-3: #ffaa00;   /* Bright amber */
+  --fl-accent-4: #b34cff;   /* Electric purple */
+  --fl-accent-5: #ff3366;   /* Magenta pink */
+  --fl-accent-6: #00ffcc;   /* Aqua mint */
+  --fl-accent-7: #ff6600;   /* Traffic orange */
+  --fl-accent-8: #66e0ff;   /* Sky blue */
+  --fl-accent-9: #ccff00;   /* Chartreuse */
+  /* Pipeline colors for benchmarks — distinct, vibrant, high contrast */
+  --fl-pipe-0: #e6004c;   /* Hot pink-red */
+  --fl-pipe-1: #00aaff;   /* Electric cyan */
+  --fl-pipe-2: #00e676;   /* Neon green */
+  --fl-pipe-3: #ffaa00;   /* Bright amber */
+  --fl-pipe-4: #b34cff;   /* Electric purple */
+  --fl-pipe-5: #ff3366;   /* Magenta pink */
+  --fl-pipe-6: #00ffcc;   /* Aqua mint */
+  --fl-pipe-7: #ff6600;   /* Traffic orange */
+  --fl-pipe-8: #66e0ff;   /* Sky blue */
+  --fl-pipe-9: #ccff00;   /* Chartreuse */
+  --fl-pipe-10: #ff00cc;  /* Hot magenta */
+  --fl-pipe-11: #00cc88;  /* Teal */
+  --fl-pipe-12: #ffcc00;  /* Gold */
+  --fl-pipe-13: #aa44ff;  /* Deep violet */
+  --fl-pipe-14: #00ff88;  /* Spring green */
+  --fl-pipe-15: #ff4444;  /* Coral */
+  --fl-warn-bg: #fff8e7;
   --fl-warn-border: #000000;
   --fl-warn-ink: #000000;
-  --fl-ok-bg: #f0fff0;
+  --fl-ok-bg: #e7fff4;
   --fl-ok-border: #000000;
   --fl-ok-ink: #000000;
   --fl-font-sans: "Space Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --fl-font-mono: "Space Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --fl-shadow: 4px 4px 0 0 #000000;
   --fl-shadow-sm: 2px 2px 0 0 #000000;
+  --fl-shadow-lg: 6px 6px 0 0 #000000;
   --fl-radius: 0;
 }
 
@@ -350,18 +370,18 @@ section[data-testid="stSidebar"] h3 {
   box-shadow: var(--fl-shadow-sm);
 }
 .fl-tone-final {
-  background: #f0fff0;
-  border-color: #000000;
+  background: var(--fl-ok-bg);
+  border-color: var(--fl-accent-2);
   color: #000000;
 }
 .fl-tone-baseline {
-  background: #fff0f0;
-  border-color: #000000;
+  background: var(--fl-biased-bg);
+  border-color: var(--fl-biased);
   color: #000000;
 }
 .fl-tone-mock {
-  background: #fffff0;
-  border-color: #000000;
+  background: var(--fl-warn-bg);
+  border-color: var(--fl-accent-3);
   color: #000000;
 }
 
@@ -437,7 +457,7 @@ section[data-testid="stSidebar"] h3 {
 }
 .fl-kpi-box:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 0 #000000;
+  box-shadow: var(--fl-shadow-lg);
 }
 .fl-kpi-label {
   font-size: 0.75rem;
@@ -454,8 +474,8 @@ section[data-testid="stSidebar"] h3 {
   font-variant-numeric: tabular-nums;
   color: #000000;
 }
-.fl-kpi-value.biased { color: #000000; }
-.fl-kpi-value.nonbiased { color: #000000; }
+.fl-kpi-value.biased { color: var(--fl-biased); }
+.fl-kpi-value.nonbiased { color: var(--fl-nonbiased); }
 .fl-kpi-foot {
   margin-top: 8px;
   font-size: 0.75rem;
@@ -484,8 +504,8 @@ section[data-testid="stSidebar"] h3 {
   margin: 16px 0;
   box-shadow: inset 2px 2px 0 0 #000000;
 }
-.fl-split-biased { background: #000000; }
-.fl-split-nonbiased { background: #ffffff; border-left: 2px solid #000000; }
+.fl-split-biased { background: var(--fl-biased); }
+.fl-split-nonbiased { background: var(--fl-nonbiased); border-left: 2px solid #000000; }
 
 /* Sentence List Items — Raw Lines */
 .fl-sent-row {
@@ -526,12 +546,14 @@ section[data-testid="stSidebar"] h3 {
   box-shadow: var(--fl-shadow-sm);
 }
 .fl-badge-biased {
-  background: #fff0f0;
-  color: #000000;
+  background: var(--fl-biased-bg);
+  border-color: var(--fl-biased);
+  color: var(--fl-biased);
 }
 .fl-badge-nonbiased {
-  background: #f0fff0;
-  color: #000000;
+  background: var(--fl-nonbiased-bg);
+  border-color: var(--fl-nonbiased);
+  color: var(--fl-nonbiased);
 }
 .fl-conf-wrap {
   display: flex;
@@ -576,12 +598,14 @@ section[data-testid="stSidebar"] h3 {
   font-size: 0.9em;
 }
 .fl-sentence-text mark.fl-hl-biased {
-  background: #fff0f0 !important;
-  color: #000000 !important;
+  background: var(--fl-biased-bg) !important;
+  color: var(--fl-biased) !important;
+  border-color: var(--fl-biased) !important;
 }
 .fl-sentence-text mark.fl-hl-nonbiased {
-  background: #f0fff0 !important;
-  color: #000000 !important;
+  background: var(--fl-nonbiased-bg) !important;
+  color: var(--fl-nonbiased) !important;
+  border-color: var(--fl-nonbiased) !important;
 }
 
 /* Feature Tokens — Raw Pills */
@@ -613,14 +637,14 @@ section[data-testid="stSidebar"] h3 {
   box-shadow: var(--fl-shadow-sm);
 }
 .fl-token-b {
-  background: #fff0f0;
-  border-color: #000000;
-  color: #000000;
+  background: var(--fl-biased-bg);
+  border-color: var(--fl-biased);
+  color: var(--fl-biased);
 }
 .fl-token-n {
-  background: #f0fff0;
-  border-color: #000000;
-  color: #000000;
+  background: var(--fl-nonbiased-bg);
+  border-color: var(--fl-nonbiased);
+  color: var(--fl-nonbiased);
 }
 
 /* Horizontal Metric / XAI Bars */
@@ -691,7 +715,7 @@ section[data-testid="stSidebar"] h3 {
 }
 .stButton > button:hover {
   transform: translate(-2px, -2px) !important;
-  box-shadow: 6px 6px 0 0 #000000 !important;
+  box-shadow: var(--fl-shadow-lg) !important;
   background: #f5f5f5 !important;
 }
 .stButton > button:active {
@@ -962,8 +986,8 @@ _SCENE_3D_TEMPLATE = r"""<!DOCTYPE html>
     margin-right: 6px;
     vertical-align: middle;
   }
-  .dot-b { background: #000000; }
-  .dot-n { background: #ffffff; }
+  .dot-b { background: #e6004c; }
+  .dot-n { background: #00aaff; }
 
   .hud-inspector {
     position: absolute;
@@ -1368,13 +1392,13 @@ _SCENE_3D_TEMPLATE = r"""<!DOCTYPE html>
 
     const newHits = [];
 
-    // Distinct brutal colors for biased vs non-biased
-    const BIASED_FILL = "#cc0000";
-    const BIASED_SIDE = "#990000";
-    const BIASED_TOP = "#660000";
-    const NONBIASED_FILL = "#0066cc";
-    const NONBIASED_SIDE = "#004499";
-    const NONBIASED_TOP = "#003366";
+    // Distinct vibrant colors for biased vs non-biased
+    const BIASED_FILL = "#e6004c";
+    const BIASED_SIDE = "#b3003d";
+    const BIASED_TOP = "#80002e";
+    const NONBIASED_FILL = "#00aaff";
+    const NONBIASED_SIDE = "#0088cc";
+    const NONBIASED_TOP = "#006699";
 
     for (let k = 0; k < projectedNodes.length; k++) {
       const { n, idx } = projectedNodes[k];
@@ -1524,7 +1548,7 @@ def _render_3d_sentence_landscape(sentences: list[dict[str, Any]]) -> None:
         )
 
         bar_pct = int(round((conf_val if conf_val is not None else 0.5) * 100))
-        bar_col = "#cc0000" if label == 1 else "#0066cc"
+        bar_col = "#e6004c" if label == 1 else "#00aaff"
         tag = "Biased" if label == 1 else "Non-biased"
         fallback_rows.append(
             f"<div style='margin-bottom:8px;font-size:12px;'>"
@@ -1979,13 +2003,13 @@ def _render_sidebar(global_info: dict[str, Any]) -> None:
             if not global_info.get("supported"):
                 st.write("Global feature weights are unavailable for the active model.")
             else:
-                st.markdown("**Top Biased-Associated Terms**")
+                st.markdown(f'<div style="font-weight:700;color:var(--fl-biased);margin-bottom:8px;">Top Biased-Associated Terms</div>', unsafe_allow_html=True)
                 st.dataframe(
                     pd.DataFrame((global_info.get("biased_terms") or [])[:10]),
                     width="stretch",
                     hide_index=True,
                 )
-                st.markdown("**Top Non-biased-Associated Terms**")
+                st.markdown(f'<div style="font-weight:700;color:var(--fl-nonbiased);margin-bottom:8px;margin-top:12px;">Top Non-biased-Associated Terms</div>', unsafe_allow_html=True)
                 st.dataframe(
                     pd.DataFrame((global_info.get("non_biased_terms") or [])[:10]),
                     width="stretch",
