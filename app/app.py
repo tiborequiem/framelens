@@ -59,8 +59,8 @@ def _safe_json_for_script(payload: Any) -> str:
         .replace("<", "\\u003c")
         .replace(">", "\\u003e")
         .replace("/", "\\/")
-        .replace(" ", "\\u2028")
-        .replace(" ", "\\u2029")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
     )
 
 
@@ -154,8 +154,8 @@ def _cached_global_terms(top_n: int = 15) -> dict[str, Any]:
     return get_global_top_terms(top_n=top_n)
 
 
-def _status_meta(model_status: str) -> dict[str, str]:
-    """Return factual label, tone class, and explanation for model_status."""
+def _status_meta(model_status: str) -> dict[str, str] | None:
+    """Return factual label, tone class, and explanation for the final model."""
     if model_status == "final_best_model":
         return {
             "label": "Final Model: best_model.joblib",
@@ -165,23 +165,7 @@ def _status_meta(model_status: str) -> dict[str, str]:
                 "(final selected cross-validated pipeline)."
             ),
         }
-    if model_status == "preliminary_baseline":
-        return {
-            "label": "Preliminary Baseline: baseline_logistic_regression.joblib",
-            "tone": "baseline",
-            "detail": (
-                "Predictions are real ML outputs from models/baseline_logistic_regression.joblib. "
-                "models/best_model.joblib will activate automatically once saved."
-            ),
-        }
-    return {
-        "label": "Mock Fallback (no .joblib found)",
-        "tone": "mock",
-        "detail": (
-            "No trained .joblib artifact was found; displaying deterministic "
-            "mock predictions for UI verification."
-        ),
-    }
+    return None
 
 
 def _set_article_input(text: str) -> None:
@@ -311,16 +295,30 @@ section[data-testid="stSidebar"] h3 {
 
 /* Header */
 .fl-header {
+  width: 100%;
   padding-bottom: 24px;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
   border-bottom: 3px solid #000000;
 }
 .fl-header-top {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
+  align-items: center;
+  gap: 20px 36px;
+}
+.fl-header-brand {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+.fl-header-brand .fl-scope-note {
+  margin-top: 18px;
+  max-width: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+.fl-header-status {
+  margin-top: 12px;
 }
 .fl-title {
   margin: 0;
@@ -358,6 +356,7 @@ section[data-testid="stSidebar"] h3 {
 /* Status Tag & Alert Banner */
 .fl-tag {
   display: inline-block;
+  max-width: 100%;
   padding: 6px 12px;
   border: 2px solid #000000;
   font-family: var(--fl-font-mono);
@@ -368,6 +367,7 @@ section[data-testid="stSidebar"] h3 {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   box-shadow: var(--fl-shadow-sm);
+  overflow-wrap: anywhere;
 }
 .fl-tone-final {
   background: var(--fl-ok-bg);
@@ -847,6 +847,304 @@ section[data-testid="stSidebar"] h3 {
 .fl-section-sub { font-family: var(--fl-font-sans); }
 .fl-kpi-foot { font-family: var(--fl-font-mono); }
 .fl-scope-note { font-family: var(--fl-font-sans); }
+
+/* 3D Neobrutalist Newspaper — Header Model */
+.fl-news3d-wrap {
+  position: relative;
+  width: 170px;
+  height: 228px;
+  margin: 0 12px 0 0;
+  perspective: 880px;
+  perspective-origin: 48% 45%;
+  flex-shrink: 0;
+}
+@media (max-width: 720px) {
+  .fl-news3d-wrap {
+    margin: 4px auto 0 auto;
+  }
+}
+.fl-news3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(10deg) rotateY(-22deg) rotateZ(-3deg);
+  animation: np-float 6s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes np-float {
+  0%, 100% { transform: rotateX(10deg) rotateY(-22deg) rotateZ(-3deg) translateY(0px); }
+  50% { transform: rotateX(13deg) rotateY(-18deg) rotateZ(-2deg) translateY(-7px); }
+}
+@keyframes np-shadow-pulse {
+  0%, 100% { transform: translateX(-50%) scaleX(1) scaleY(1); opacity: 0.34; }
+  50% { transform: translateX(-50%) scaleX(0.88) scaleY(0.86); opacity: 0.2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl-news3d { animation: none; transform: rotateX(10deg) rotateY(-22deg) rotateZ(-3deg); }
+  .np-shadow { animation: none !important; }
+}
+.np-page {
+  position: absolute;
+  left: 14px;
+  top: 6px;
+  width: 138px;
+  height: 196px;
+  background: #ffffff;
+  border: 2px solid #000000;
+  border-radius: 0;
+  box-sizing: border-box;
+  transform-style: preserve-3d;
+}
+.np-page-0 {
+  transform: translateZ(0px);
+  z-index: 4;
+  padding: 6px 7px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #ffffff 0%, #fcfcfc 55%, #f3f3f3 100%);
+  box-shadow:
+    inset 1px 1px 0 #ffffff,
+    inset -2px -2px 0 rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+.np-page-1 {
+  transform: translate3d(3px, 4px, -6px) rotateZ(0.7deg);
+  z-index: 3;
+  background: #f4f4f4;
+}
+.np-page-2 {
+  transform: translate3d(6px, 8px, -12px) rotateZ(1.4deg);
+  z-index: 2;
+  background: #e8e8e8;
+}
+.np-page-3 {
+  transform: translate3d(9px, 12px, -18px) rotateZ(2deg);
+  z-index: 1;
+  background: #dcdcdc;
+  box-shadow: 4px 4px 0 0 #000000;
+}
+.np-spine {
+  position: absolute;
+  left: 14px;
+  top: 6px;
+  width: 18px;
+  height: 196px;
+  box-sizing: border-box;
+  border: 2px solid #000000;
+  background: repeating-linear-gradient(
+    to right,
+    #ffffff 0px,
+    #ffffff 4px,
+    #000000 4px,
+    #000000 6px,
+    #e6e6e6 6px,
+    #e6e6e6 10px
+  );
+  transform-origin: left center;
+  transform: rotateY(-90deg);
+}
+.np-shadow {
+  position: absolute;
+  left: 52%;
+  bottom: 2px;
+  width: 126px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 72%);
+  filter: blur(3px);
+  transform: translateX(-50%);
+  animation: np-shadow-pulse 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Front Page Typography & Layout */
+.np-masthead {
+  border-top: 2px solid #000000;
+  border-bottom: 2px solid #000000;
+  padding: 2px 0;
+  text-align: center;
+  font-family: var(--fl-font-mono);
+  font-size: 6.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.15;
+  color: #000000;
+  text-transform: uppercase;
+  background: #ffffff;
+}
+.np-dateline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--fl-font-mono);
+  font-size: 4.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #000000;
+  padding: 2px 0;
+  border-bottom: 1px solid #000000;
+}
+.np-dateline-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: var(--fl-biased);
+  border: 1px solid #000000;
+}
+.np-hero-row {
+  display: grid;
+  grid-template-columns: 1fr 48px;
+  gap: 5px;
+  margin-top: 4px;
+  align-items: start;
+}
+.np-lead-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.np-headline-bar {
+  height: 7px;
+  background: #000000;
+  width: 100%;
+}
+.np-headline-bar.short {
+  width: 78%;
+  height: 6px;
+}
+.np-kicker {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--fl-biased);
+  color: #ffffff;
+  font-family: var(--fl-font-mono);
+  font-size: 4.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 1px 3px;
+  border: 1px solid #000000;
+  line-height: 1;
+}
+.np-line {
+  height: 2.5px;
+  background: rgba(0, 0, 0, 0.62);
+  width: 100%;
+}
+.np-line.w85 { width: 85%; }
+.np-line.w70 { width: 70%; }
+.np-line.w90 { width: 90%; }
+
+/* Top-Right Smiling Politician Silhouette Box */
+.np-pol-box {
+  position: relative;
+  width: 48px;
+  height: 56px;
+  border: 1.5px solid #000000;
+  background: linear-gradient(180deg, #eef9ff 0%, #d8f2ff 100%);
+  box-shadow: 2px 2px 0 0 #000000;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.np-pol-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 170, 255, 0.14) 3px,
+    rgba(0, 170, 255, 0.14) 4px
+  );
+  pointer-events: none;
+}
+.np-pol-svg {
+  position: relative;
+  width: 44px;
+  height: 52px;
+  display: block;
+  z-index: 1;
+}
+
+/* Horizontal Center Fold */
+.np-fold-h {
+  width: 100%;
+  height: 0;
+  border-top: 1px dashed rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+  margin: 4px 0;
+}
+
+/* Lower Broadsheet Columns */
+.np-lower-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  flex: 1;
+}
+.np-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.np-col + .np-col {
+  border-left: 1px solid rgba(0, 0, 0, 0.25);
+  padding-left: 5px;
+}
+.np-quote {
+  border-left: 2.5px solid var(--fl-nonbiased);
+  background: var(--fl-nonbiased-bg);
+  padding: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.np-chart-box {
+  border: 1px solid #000000;
+  background: #fafafa;
+  padding: 3px;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 22px;
+}
+.np-cbar {
+  flex: 1;
+  background: #000000;
+}
+.np-cbar.b { background: var(--fl-biased); }
+.np-cbar.n { background: var(--fl-nonbiased); }
+.np-subhead {
+  height: 4px;
+  background: #000000;
+  width: 92%;
+}
+.np-footer-rule {
+  border-top: 1.5px solid #000000;
+  padding-top: 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--fl-font-mono);
+  font-size: 4.5px;
+  font-weight: 700;
+  color: #000000;
+}
+.np-barcode {
+  width: 18px;
+  height: 4px;
+  background: repeating-linear-gradient(
+    to right,
+    #000000 0,
+    #000000 1.5px,
+    transparent 1.5px,
+    transparent 3px
+  );
+}
 </style>
 """
 
@@ -925,21 +1223,23 @@ _SCENE_3D_TEMPLATE = r"""<!DOCTYPE html>
     pointer-events: auto;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    justify-content: flex-end;
+    gap: 6px;
   }
   .hud-btn {
     border: 2px solid #000000;
     background: #ffffff;
     color: #000000;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     font-family: inherit;
-    padding: 6px 12px;
+    padding: 5px 10px;
     cursor: pointer;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     box-shadow: 2px 2px 0 0 #000000;
     transition: transform 100ms ease, box-shadow 100ms ease;
+    white-space: nowrap;
   }
   .hud-btn:hover {
     transform: translate(-1px, -1px);
@@ -1016,7 +1316,7 @@ _SCENE_3D_TEMPLATE = r"""<!DOCTYPE html>
     font-weight: 700;
     color: #6b6b6b;
     text-transform: uppercase;
-    letter-spacing: 0.05em.
+    letter-spacing: 0.05em;
   }
   .insp-pill {
     font-size: 11px;
@@ -1025,7 +1325,7 @@ _SCENE_3D_TEMPLATE = r"""<!DOCTYPE html>
     border: 2px solid #000000;
     text-transform: uppercase;
     letter-spacing: 0.03em;
-    box-shadow: 1px 1px 0 0 #000000.
+    box-shadow: 1px 1px 0 0 #000000;
   }
   .insp-pill-b { background: #fff0f0; color: #000000; }
   .insp-pill-n { background: #f0fff0; color: #000000; }
@@ -1051,7 +1351,7 @@ _SCENE_3D_TEMPLATE = r"""<!DOCTYPE html>
     border: 2px solid #000000;
     text-transform: uppercase;
     letter-spacing: 0.03em;
-    box-shadow: 1px 1px 0 0 #000000.
+    box-shadow: 1px 1px 0 0 #000000;
   }
   .insp-chip-b { background: #fff0f0; color: #000000; }
   .insp-chip-n { background: #f0fff0; color: #000000; }
@@ -1072,10 +1372,11 @@ _SCENE_3D_TEMPLATE = r"""<!DOCTYPE html>
   <div class="hud-top">
     <div class="hud-title-box">
       <div class="hud-title">Sentence Confidence Projection</div>
-      <div class="hud-hint">Drag to rotate · Scroll to zoom · Hover or click a bar</div>
+      <div class="hud-hint">Drag to rotate · Scroll to zoom · Hover or click a bar or billboard</div>
     </div>
     <div class="hud-controls">
       <button class="hud-btn active" id="btnMode">Mode: Bars</button>
+      <button class="hud-btn active" id="btnBillboards">Billboards: On</button>
       <button class="hud-btn" id="btnIso">Iso</button>
       <button class="hud-btn" id="btnTop">Top</button>
       <button class="hud-btn" id="btnSide">Side</button>
@@ -1132,12 +1433,13 @@ _SCENE_3D_TEMPLATE = r"""<!DOCTYPE html>
 
   const cam = {
     yaw: -0.44,
-    pitch: 0.42,
-    dist: 12.6,
+    pitch: 0.38,
+    dist: 13.8,
     targetYaw: -0.44,
-    targetPitch: 0.42,
-    targetDist: 12.6,
-    mode: "bars"
+    targetPitch: 0.38,
+    targetDist: 13.8,
+    mode: "bars",
+    billboards: true
   };
 
   let dragging = false;
@@ -1159,10 +1461,10 @@ _SCENE_3D_TEMPLATE = r"""<!DOCTYPE html>
   });
 
   const N = DATA.length;
-  const spacing = Math.max(0.55, Math.min(2.05, 11.2 / Math.max(N, 1)));
+  const spacing = Math.max(0.6, Math.min(2.45, 12.6 / Math.max(N, 1)));
   const span = spacing * Math.max(0, N - 1);
-  const halfW = Math.max(0.14, Math.min(0.42, spacing * 0.34));
-  const arcDepth = N > 2 ? Math.min(2.0, 0.5 + N * 0.08) : 0;
+  const halfW = Math.max(0.14, Math.min(0.42, spacing * 0.28));
+  const arcDepth = N > 2 ? Math.min(2.2, 0.55 + N * 0.08) : 0;
 
   const nodes = DATA.map((d, i) => {
     const t = N > 1 ? i / (N - 1) : 0.5;
@@ -1182,7 +1484,7 @@ _SCENE_3D_TEMPLATE = r"""<!DOCTYPE html>
 
   function project(wx, wy, wz) {
     const x0 = wx;
-    const y0 = wy - 1.25;
+    const y0 = wy - 1.65;
     const z0 = wz;
     const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
     const x1 = x0 * cy - z0 * sy;
@@ -1195,7 +1497,7 @@ _SCENE_3D_TEMPLATE = r"""<!DOCTYPE html>
     const scale = (Math.min(W, H) * 1.18) / depth;
     return {
       x: W * 0.5 + x1 * scale,
-      y: H * 0.55 - y2 * scale,
+      y: H * 0.58 - y2 * scale,
       depth: depth,
       scale: scale
     };
@@ -1232,6 +1534,7 @@ _SCENE_3D_TEMPLATE = r"""<!DOCTYPE html>
   updateInspector(0);
 
   const btnMode = document.getElementById("btnMode");
+  const btnBillboards = document.getElementById("btnBillboards");
   const btnIso = document.getElementById("btnIso");
   const btnTop = document.getElementById("btnTop");
   const btnSide = document.getElementById("btnSide");
@@ -1253,9 +1556,15 @@ _SCENE_3D_TEMPLATE = r"""<!DOCTYPE html>
     btnMode.textContent = cam.mode === "bars" ? "Mode: Bars" : "Mode: Points";
     scheduleRender();
   });
-  btnIso.addEventListener("click", () => snapOrMove(-0.44, 0.42, 12.6));
-  btnTop.addEventListener("click", () => snapOrMove(0.0, 1.24, 13.4));
-  btnSide.addEventListener("click", () => snapOrMove(0.0, 0.18, 12.2));
+  btnBillboards.addEventListener("click", () => {
+    cam.billboards = !cam.billboards;
+    btnBillboards.textContent = cam.billboards ? "Billboards: On" : "Billboards: Off";
+    btnBillboards.classList.toggle("active", cam.billboards);
+    scheduleRender();
+  });
+  btnIso.addEventListener("click", () => snapOrMove(-0.44, 0.38, 13.8));
+  btnTop.addEventListener("click", () => snapOrMove(0.0, 1.24, 14.4));
+  btnSide.addEventListener("click", () => snapOrMove(0.0, 0.18, 13.4));
 
   canvas.addEventListener("pointerdown", (e) => {
     dragging = true;
@@ -1359,6 +1668,135 @@ _SCENE_3D_TEMPLATE = r"""<!DOCTYPE html>
     if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineW || 2; ctx.stroke(); }
   }
 
+  function truncateToWidth(text, maxPx) {
+    if (!text) return "";
+    if (ctx.measureText(text).width <= maxPx) return text;
+    let lo = 0, hi = text.length;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (ctx.measureText(text.slice(0, mid) + "...").width <= maxPx) lo = mid;
+      else hi = mid - 1;
+    }
+    return text.slice(0, lo) + "...";
+  }
+
+  function drawBillboard(n, isFocused) {
+    const stemBaseY = cam.mode === "bars" ? n.h : n.h + 0.16;
+    const staggerLift = (n.index % 2 === 1 ? 1.08 : 0.42) + (isFocused ? 0.12 : 0);
+    const baseTop = project(n.wx, stemBaseY, n.wz);
+    const boardAnchor = project(n.wx, stemBaseY + staggerLift, n.wz);
+    if (!baseTop || !boardAnchor) return null;
+
+    // Signpost mast rising from top of bar/point
+    ctx.strokeStyle = "#000000";
+    ctx.lineWidth = isFocused ? 2.5 : 1.75;
+    ctx.beginPath();
+    ctx.moveTo(baseTop.x, baseTop.y);
+    ctx.lineTo(boardAnchor.x, boardAnchor.y);
+    ctx.stroke();
+
+    // Mounting flange at base of post
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(baseTop.x - 3, baseTop.y - 2, 6, 4);
+
+    const k = Math.max(0.72, Math.min(1.28, boardAnchor.scale / 58)) * (isFocused ? 1.08 : 1.0);
+    const bw = Math.round(132 * k);
+    const bh = Math.round(52 * k);
+    const bx = Math.round(boardAnchor.x - bw * 0.5);
+    const by = Math.round(boardAnchor.y - bh);
+
+    const headerH = Math.round(17 * k);
+    const accent = n.isBiased ? "#e6004c" : "#00aaff";
+    const tintBg = n.isBiased ? "#fff0f5" : "#eef9ff";
+    const pad = Math.max(4, Math.round(6 * k));
+
+    // Brutalist hard drop shadow
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(bx + 4, by + 4, bw, bh);
+
+    // Billboard panel body
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(bx, by, bw, bh);
+
+    // Colored header banner
+    ctx.fillStyle = accent;
+    ctx.fillRect(bx, by, bw, headerH);
+
+    // Header divider & outer frame
+    ctx.strokeStyle = "#000000";
+    ctx.lineWidth = isFocused ? 2.5 : 2;
+    ctx.strokeRect(bx, by, bw, bh);
+    ctx.beginPath();
+    ctx.moveTo(bx, by + headerH);
+    ctx.lineTo(bx + bw, by + headerH);
+    ctx.stroke();
+
+    // Header text: S# + label (left) and confidence % (right)
+    const fontHead = Math.max(8, Math.round(9.5 * k));
+    ctx.font = "700 " + fontHead + 'px "Space Mono", "IBM Plex Mono", ui-monospace, monospace';
+    ctx.fillStyle = "#ffffff";
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+    ctx.fillText("S" + (n.index + 1) + " " + (n.isBiased ? "BIASED" : "NEUTRAL"), bx + pad, by + headerH * 0.5 + 0.5);
+
+    const confPct = typeof n.confidence === "number" ? Math.round(n.confidence * 100) + "%" : "N/A";
+    ctx.textAlign = "right";
+    ctx.fillText(confPct, bx + bw - pad, by + headerH * 0.5 + 0.5);
+
+    // Top signal strip & sentence preview inside billboard body
+    const fontBody = Math.max(7.5, Math.round(8.5 * k));
+    const maxTextW = bw - pad * 2;
+    const bodyTop = by + headerH + Math.round(4 * k);
+
+    if (n.top_term) {
+      const sign = typeof n.top_weight === "number" && n.top_weight >= 0 ? "+" : "";
+      const wt = typeof n.top_weight === "number" ? " (" + sign + n.top_weight.toFixed(2) + ")" : "";
+      const sigStr = truncateToWidth(n.top_term.toUpperCase() + wt, maxTextW - 4);
+      const pillH = Math.round(13 * k);
+      ctx.fillStyle = tintBg;
+      ctx.fillRect(bx + pad, bodyTop, bw - pad * 2, pillH);
+      ctx.strokeStyle = "#000000";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(bx + pad, bodyTop, bw - pad * 2, pillH);
+
+      ctx.font = "700 " + Math.max(7, Math.round(8 * k)) + 'px "Space Mono", "IBM Plex Mono", ui-monospace, monospace';
+      ctx.fillStyle = "#000000";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(sigStr, bx + pad + 3, bodyTop + pillH * 0.5 + 0.5);
+
+      ctx.font = "500 " + fontBody + 'px "Space Mono", "IBM Plex Mono", ui-monospace, monospace';
+      ctx.fillStyle = "#333333";
+      ctx.textBaseline = "top";
+      ctx.fillText(truncateToWidth(n.snippet || "", maxTextW), bx + pad, bodyTop + pillH + Math.round(3 * k));
+    } else {
+      ctx.font = "500 " + fontBody + 'px "Space Mono", "IBM Plex Mono", ui-monospace, monospace';
+      ctx.fillStyle = "#222222";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      ctx.fillText(truncateToWidth(n.snippet || "", maxTextW), bx + pad, bodyTop + Math.round(3 * k));
+    }
+
+    // Active focus beacon pin at top-left corner
+    if (isFocused) {
+      ctx.fillStyle = "#ffaa00";
+      ctx.fillRect(bx - 3, by - 3, 7, 7);
+      ctx.strokeStyle = "#000000";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(bx - 3, by - 3, 7, 7);
+    }
+
+    ctx.textBaseline = "alphabetic";
+    return {
+      idx: n.index,
+      depth: boardAnchor.depth - 0.5,
+      minX: bx,
+      maxX: bx + bw + 4,
+      minY: by,
+      maxY: by + bh + 4
+    };
+  }
+
   function render() {
     const lerp = reducedMotion ? 1.0 : 0.22;
     cam.yaw += (cam.targetYaw - cam.yaw) * lerp;
@@ -1391,6 +1829,8 @@ _SCENE_3D_TEMPLATE = r"""<!DOCTYPE html>
     }).sort((a, b) => b.depth - a.depth);
 
     const newHits = [];
+    const billboardQueue = [];
+    const bbStride = N > 10 ? Math.ceil(N / 8) : 1;
 
     // Distinct vibrant colors for biased vs non-biased
     const BIASED_FILL = "#e6004c";
@@ -1403,10 +1843,10 @@ _SCENE_3D_TEMPLATE = r"""<!DOCTYPE html>
     for (let k = 0; k < projectedNodes.length; k++) {
       const { n, idx } = projectedNodes[k];
       const isFocused = idx === activeIdx;
-      const fillCol = n.isBiased ? BIASED_FILL : NONBIASED_FILL;
-      const strokeCol = isFocused ? "#000000" : "#000000";
+      const strokeCol = "#000000";
       const sideCol = n.isBiased ? BIASED_SIDE : NONBIASED_SIDE;
       const topCol = n.isBiased ? BIASED_TOP : NONBIASED_TOP;
+      const showBillboard = cam.billboards && (isFocused || idx % bbStride === 0);
 
       if (cam.mode === "bars") {
         const hw = n.hw;
@@ -1448,12 +1888,16 @@ _SCENE_3D_TEMPLATE = r"""<!DOCTYPE html>
           maxY: Math.max(...ys) + 6
         });
 
-        const topP = project(n.wx, h + 0.16, n.wz);
-        if (topP && N <= 26) {
-          ctx.font = (isFocused ? "700 12px " : "600 11px ") + '"Space Mono", "IBM Plex Mono", ui-monospace, monospace';
-          ctx.fillStyle = isFocused ? "#000000" : "#6b6b6b";
-          ctx.textAlign = "center";
-          ctx.fillText("S" + (n.index + 1), topP.x, topP.y - 8);
+        if (showBillboard) {
+          billboardQueue.push({ n, isFocused, depth: projectedNodes[k].depth });
+        } else {
+          const topP = project(n.wx, h + 0.16, n.wz);
+          if (topP && N <= 26) {
+            ctx.font = (isFocused ? "700 12px " : "600 11px ") + '"Space Mono", "IBM Plex Mono", ui-monospace, monospace';
+            ctx.fillStyle = isFocused ? "#000000" : "#6b6b6b";
+            ctx.textAlign = "center";
+            ctx.fillText("S" + (n.index + 1), topP.x, topP.y - 8);
+          }
         }
       } else {
         const baseP = project(n.wx, 0, n.wz);
@@ -1476,10 +1920,14 @@ _SCENE_3D_TEMPLATE = r"""<!DOCTYPE html>
           ctx.beginPath(); ctx.arc(topP.x, topP.y, rad * 0.4, 0, Math.PI * 2); ctx.fill();
         }
 
-        ctx.font = (isFocused ? "700 12px " : "600 11px ") + '"Space Mono", "IBM Plex Mono", ui-monospace, monospace';
-        ctx.fillStyle = isFocused ? "#000000" : "#6b6b6b";
-        ctx.textAlign = "center";
-        ctx.fillText("S" + (n.index + 1), topP.x, topP.y - rad - 8);
+        if (showBillboard) {
+          billboardQueue.push({ n, isFocused, depth: projectedNodes[k].depth });
+        } else {
+          ctx.font = (isFocused ? "700 12px " : "600 11px ") + '"Space Mono", "IBM Plex Mono", ui-monospace, monospace';
+          ctx.fillStyle = isFocused ? "#000000" : "#6b6b6b";
+          ctx.textAlign = "center";
+          ctx.fillText("S" + (n.index + 1), topP.x, topP.y - rad - 8);
+        }
 
         newHits.push({
           idx,
@@ -1490,6 +1938,16 @@ _SCENE_3D_TEMPLATE = r"""<!DOCTYPE html>
           maxY: topP.y + rad + 8
         });
       }
+    }
+
+    // Draw 3D billboards back-to-front with focused billboard on top
+    billboardQueue.sort((a, b) => {
+      if (a.isFocused !== b.isFocused) return a.isFocused ? 1 : -1;
+      return b.depth - a.depth;
+    });
+    for (let bi = 0; bi < billboardQueue.length; bi++) {
+      const bHit = drawBillboard(billboardQueue[bi].n, billboardQueue[bi].isFocused);
+      if (bHit) newHits.push(bHit);
     }
 
     hitTargets = newHits.sort((a, b) => a.depth - b.depth);
@@ -1522,8 +1980,10 @@ def _render_3d_sentence_landscape(sentences: list[dict[str, Any]]) -> None:
         label = int(item.get("label", 0))
         conf = item.get("confidence")
         conf_val = float(conf) if isinstance(conf, (int, float)) else None
-        text_escaped = _esc(item.get("text", ""))
+        raw_text = str(item.get("text", "")).strip()
+        text_escaped = _esc(raw_text)
 
+        raw_feats = (item.get("influential_features") or [])[:5]
         feats_clean = [
             {
                 "term_html": _esc(f.get("term", "")),
@@ -1534,8 +1994,9 @@ def _render_3d_sentence_landscape(sentences: list[dict[str, Any]]) -> None:
                     else "non-biased"
                 ),
             }
-            for f in (item.get("influential_features") or [])[:5]
+            for f in raw_feats
         ]
+        top_feat = raw_feats[0] if raw_feats else None
 
         payload.append(
             {
@@ -1543,6 +2004,9 @@ def _render_3d_sentence_landscape(sentences: list[dict[str, Any]]) -> None:
                 "label": label,
                 "confidence": conf_val,
                 "text_html": text_escaped,
+                "snippet": raw_text[:48],
+                "top_term": str(top_feat.get("term", "")) if top_feat else "",
+                "top_weight": float(top_feat.get("weight", 0.0)) if top_feat else None,
                 "features": feats_clean,
             }
         )
@@ -1572,37 +2036,129 @@ def _render_3d_sentence_landscape(sentences: list[dict[str, Any]]) -> None:
 
 
 # ---------------------------------------------------------------------------
+# 3D Neobrutalist Newspaper — Elongated CSS 3D Model for Header
+# (CSS lives in _APP_CSS; lines are kept flat when injected into Markdown)
+# ---------------------------------------------------------------------------
+_NEWS_3D_HTML = r"""<div class="fl-news3d-wrap" aria-hidden="true">
+<div class="fl-news3d" id="flNews3d">
+<div class="np-page np-page-3"></div>
+<div class="np-page np-page-2"></div>
+<div class="np-page np-page-1"></div>
+<div class="np-spine"></div>
+<div class="np-page np-page-0">
+<div>
+<div class="np-masthead">THE DAILY FRAME</div>
+<div class="np-dateline"><span>VOL. 04</span><span class="np-dateline-dot"></span><span>POLITICS</span></div>
+<div class="np-hero-row">
+<div class="np-lead-col">
+<span class="np-kicker">SPIN WATCH</span>
+<div class="np-headline-bar"></div>
+<div class="np-headline-bar short"></div>
+<div class="np-line"></div>
+<div class="np-line w85"></div>
+<div class="np-line w70"></div>
+</div>
+<div class="np-pol-box">
+<svg class="np-pol-svg" viewBox="0 0 60 70" xmlns="http://www.w3.org/2000/svg">
+<path d="M17 22 C16 11 23 6 33 7 C42 8 46 14 44 23 C43 18 39 14 31 14 C23 14 19 18 17 22 Z" fill="#000000"/>
+<ellipse cx="18" cy="28" rx="2.5" ry="3.8" fill="#000000"/>
+<ellipse cx="42" cy="28" rx="2.5" ry="3.8" fill="#000000"/>
+<path d="M18 19 C18 32 22 42 30 43 C38 42 42 32 42 19 C40 13 20 13 18 19 Z" fill="#000000"/>
+<circle cx="25.5" cy="25.5" r="1.8" fill="#ffffff"/>
+<circle cx="34.5" cy="25.5" r="1.8" fill="#ffffff"/>
+<path d="M22.5 31.5 Q30 39 37.5 31.5 Z" fill="#ffffff"/>
+<rect x="26.5" y="40" width="7" height="7" fill="#000000"/>
+<path d="M5 70 L9 52 Q14 46 23 45 L30 59 L37 45 Q46 46 51 52 L55 70 Z" fill="#000000"/>
+<polygon points="23,45 30,59 37,45" fill="#ffffff"/>
+<polygon points="28.3,46 31.7,46 32.8,64 30,68 27.2,64" fill="#e6004c"/>
+<circle cx="41" cy="55" r="1.9" fill="#ffaa00"/>
+</svg>
+</div>
+</div>
+</div>
+<div class="np-fold-h"></div>
+<div class="np-lower-cols">
+<div class="np-col">
+<div class="np-subhead"></div>
+<div class="np-line"></div>
+<div class="np-line w90"></div>
+<div class="np-quote">
+<div class="np-line"></div>
+<div class="np-line w70"></div>
+</div>
+<div class="np-line"></div>
+<div class="np-line w85"></div>
+<div class="np-line w70"></div>
+</div>
+<div class="np-col">
+<div class="np-chart-box">
+<div class="np-cbar b" style="height:82%;"></div>
+<div class="np-cbar n" style="height:48%;"></div>
+<div class="np-cbar b" style="height:95%;"></div>
+<div class="np-cbar n" style="height:60%;"></div>
+<div class="np-cbar b" style="height:70%;"></div>
+</div>
+<div class="np-line"></div>
+<div class="np-line w85"></div>
+<div class="np-line"></div>
+<div class="np-line w70"></div>
+<div class="np-line w90"></div>
+</div>
+</div>
+<div class="np-footer-rule">
+<span>P. 01</span>
+<div class="np-barcode"></div>
+<span>BABE</span>
+</div>
+</div>
+</div>
+<div class="np-shadow"></div>
+</div>"""
+
+
+# ---------------------------------------------------------------------------
 # UI Section Renderers
 # ---------------------------------------------------------------------------
 def _render_header(active_status: str) -> None:
-    """Render the editorial page header, active model tag, and scope note."""
+    """Render the editorial page header, optional final model tag, and scope note."""
     meta = _status_meta(active_status)
-    header_html = f"""
-    <div class="fl-header">
-      <div class="fl-header-top">
-        <div>
-          <h1 class="fl-title">FrameLens</h1>
-          <p class="fl-subtitle">
-            Sentence-level news language bias analysis with feature-weight explanations.
-          </p>
-        </div>
-        <span class="fl-tag fl-tone-{meta['tone']}">{_esc(meta['label'])}</span>
-      </div>
-      <div class="fl-scope-note">
-        <strong>Scope:</strong> FrameLens detects language patterns associated with bias
-        using models trained on the BABE dataset. It does not establish factual truth,
-        publisher trustworthiness, or political ideology.
-      </div>
-    </div>
-    """
+    status_html = (
+        f'<div class="fl-header-status">'
+        f'<span class="fl-tag fl-tone-{meta["tone"]}">{_esc(meta["label"])}</span>'
+        f"</div>"
+        if meta and meta.get("label")
+        else ""
+    )
+    raw_header = f"""
+<div class="fl-header">
+<div class="fl-header-top">
+<div class="fl-header-brand">
+<h1 class="fl-title">FrameLens</h1>
+<p class="fl-subtitle">
+Sentence-level news language bias analysis with feature-weight explanations.
+</p>
+{status_html}
+<div class="fl-scope-note">
+<strong>Scope:</strong> FrameLens detects language patterns associated with bias
+using models trained on the BABE dataset. It does not establish factual truth,
+publisher trustworthiness, or political ideology.
+</div>
+</div>
+{_NEWS_3D_HTML}
+</div>
+</div>
+"""
+    header_html = "\n".join(line.strip() for line in raw_header.splitlines() if line.strip())
     st.markdown(header_html, unsafe_allow_html=True)
 
 
 def _render_status_banner(result: dict[str, Any]) -> None:
-    """Display an honest status banner indicating which model artifact ran."""
-    status = str(result.get("model_status", "mock"))
-    model_path = str(result.get("model_path", "") or "")
+    """Display an honest status banner when the final model artifact runs."""
+    status = str(result.get("model_status", ""))
     meta = _status_meta(status)
+    if not meta:
+        return
+    model_path = str(result.get("model_path", "") or "")
     short_path = Path(model_path).name if model_path else ""
 
     banner_html = f"""
@@ -1980,17 +2536,18 @@ def _render_benchmarks_tab() -> None:
 
 def _render_sidebar(global_info: dict[str, Any]) -> None:
     """Show model telemetry, methodology note, and collapsible global weights."""
-    status = str(global_info.get("model_status", "mock"))
+    status = str(global_info.get("model_status", ""))
     meta = _status_meta(status)
 
     with st.sidebar:
-        st.subheader("Model Telemetry")
-        st.markdown(
-            f'<span class="fl-tag fl-tone-{meta["tone"]}">{_esc(meta["label"])}</span>',
-            unsafe_allow_html=True,
-        )
-        st.caption(meta["detail"])
-        st.divider()
+        if meta:
+            st.subheader("Model Telemetry")
+            st.markdown(
+                f'<span class="fl-tag fl-tone-{meta["tone"]}">{_esc(meta["label"])}</span>',
+                unsafe_allow_html=True,
+            )
+            st.caption(meta["detail"])
+            st.divider()
 
         st.subheader("About FrameLens")
         st.write(
