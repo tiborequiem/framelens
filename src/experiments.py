@@ -104,6 +104,7 @@ def evaluate_models_cv(
     y: pd.Series,
     splits: list[tuple],
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
+
     """Fit and score every Pipeline on identical CV splits.
 
     Returns ``(fold_results, summary)`` sorted by Macro F1 descending.
